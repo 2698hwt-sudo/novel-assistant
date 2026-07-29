@@ -7,7 +7,12 @@ import { registerAiIpc } from './ipc/ai'
 import { registerDialogIpc } from './ipc/dialog'
 
 export function registerIpcHandlers(): void {
-  initDb()
+  // initDb 是异步，立即启动但不阻塞 registerIpcHandlers
+  void initDb().then(() => {
+    // 初始化成功，IPC 处理器已就绪可访问数据库
+  }).catch((err) => {
+    console.error('[db] 初始化失败:', err)
+  })
   registerNovelIpc(ipcMain)
   registerLibraryIpc(ipcMain)
   registerSettingsIpc(ipcMain)
