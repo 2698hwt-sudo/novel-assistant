@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 250 250 250;
+    --bg-soft: 244 244 245;
+    --bg-hover: 234 234 237;
+    --fg: 24 24 27;
+    --fg-soft: 63 63 70;
+    --fg-mute: 113 113 122;
+    --accent: 99 102 241;
+    --accent-soft: 224 231 255;
+    --border: 228 228 231;
+  }
+
+  .dark {
+    --bg: 24 24 27;
+    --bg-soft: 30 30 34;
+    --bg-hover: 39 39 45;
+    --fg: 244 244 245;
+    --fg-soft: 212 212 216;
+    --fg-mute: 148 148 160;
+    --accent: 129 140 248;
+    --accent-soft: 49 46 129;
+    --border: 50 50 57;
+  }
+
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    background-color: rgb(var(--bg));
+    color: rgb(var(--fg));
+    font-family: 'Noto Sans SC', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  /* 编辑器区域允许选中 */
+  .ProseMirror, input, textarea {
+    user-select: text;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--border));
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--fg-mute));
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-white hover:opacity-90;
+  }
+  .btn-ghost {
+    @apply btn hover:bg-bg-hover text-fg-soft;
+  }
+  .input {
+    @apply w-full rounded-md border border-border bg-bg-soft px-3 py-2 text-sm outline-none focus:border-accent;
+  }
+  .card {
+    @apply rounded-lg border border-border bg-bg-soft;
+  }
+}
+
+/* Tiptap 编辑器样式 */
+.ProseMirror {
+  outline: none;
+  min-height: 100%;
+}
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: rgb(var(--fg-mute));
+  pointer-events: none;
+  height: 0;
+}
+.ProseMirror p {
+  margin: 0 0 1em 0;
+  line-height: 1.9;
+}
