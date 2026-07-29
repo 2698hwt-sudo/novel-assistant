@@ -62,6 +62,8 @@ export interface LibraryBook {
   created_at: string
 }
 
+export type TypingSoundStyle = 'blue' | 'red' | 'typewriter' | 'membranous' | 'silent'
+
 export interface AppSettings {
   theme: 'light' | 'dark' | 'system'
   fontFamily: string
@@ -69,6 +71,7 @@ export interface AppSettings {
   lineHeight: number
   typingSound: boolean
   typingSoundVolume: number
+  typingSoundStyle: TypingSoundStyle
   deepseekApiKey: string
   deepseekModel: string
 }

@@ -9,6 +9,7 @@ const DEFAULT: AppSettings = {
   lineHeight: 1.9,
   typingSound: true,
   typingSoundVolume: 0.5,
+  typingSoundStyle: 'blue',
   deepseekApiKey: '',
   deepseekModel: 'deepseek-chat'
 }

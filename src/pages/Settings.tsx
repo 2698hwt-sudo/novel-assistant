@@ -1,4 +1,13 @@
 import { useSettingsStore } from '../stores/settings'
+import { KEY_SOUND_LABELS, previewSound, type KeySoundStyle } from '../lib/sound'
+
+const SOUND_OPTIONS: { value: KeySoundStyle; label: string; desc: string }[] = [
+  { value: 'blue', label: '青轴', desc: '清脆咔哒，节奏明快' },
+  { value: 'red', label: '红轴', desc: '线性闷响，安静顺滑' },
+  { value: 'typewriter', label: '打字机', desc: '复古金属质感' },
+  { value: 'membranous', label: '薄膜键盘', desc: '软糯廉价手感' },
+  { value: 'silent', label: '静音', desc: '完全无声' },
+]
 
 export default function Settings() {
   const { settings, update } = useSettingsStore()
@@ -62,6 +71,31 @@ export default function Settings() {
               checked={settings.typingSound}
               onChange={(e) => update({ typingSound: e.target.checked })}
             />
+          </Field>
+          <Field label="音效风格">
+            <div className="flex items-center gap-2">
+              <select
+                className="input flex-1"
+                value={settings.typingSoundStyle}
+                onChange={(e) => update({ typingSoundStyle: e.target.value as KeySoundStyle })}
+              >
+                {SOUND_OPTIONS.map(o => (
+                  <option key={o.value} value={o.value}>
+                    {o.label} — {o.desc}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                className="btn-secondary px-3 py-1.5 text-sm"
+                onClick={() => previewSound(settings.typingSoundStyle as KeySoundStyle)}
+              >
+                试听
+              </button>
+            </div>
+            <p className="mt-1 text-xs text-fg-mute">
+              {SOUND_OPTIONS.find(o => o.value === settings.typingSoundStyle)?.desc ?? ''}
+            </p>
           </Field>
           <Field label={`音量 (${Math.round(settings.typingSoundVolume * 100)}%)`}>
             <input

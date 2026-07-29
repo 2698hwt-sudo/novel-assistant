@@ -1,6 +1,8 @@
 import type { IpcMain } from 'electron'
 import Store from 'electron-store'
 
+type TypingSoundStyle = 'blue' | 'red' | 'typewriter' | 'membranous' | 'silent'
+
 interface SettingsShape {
   theme: 'light' | 'dark' | 'system'
   fontFamily: string
@@ -8,6 +10,7 @@ interface SettingsShape {
   lineHeight: number
   typingSound: boolean
   typingSoundVolume: number
+  typingSoundStyle: TypingSoundStyle
   deepseekApiKey: string
   deepseekModel: string
 }
@@ -20,6 +23,7 @@ const store = new Store<SettingsShape>({
     lineHeight: 1.9,
     typingSound: true,
     typingSoundVolume: 0.5,
+    typingSoundStyle: 'blue',
     deepseekApiKey: '',
     deepseekModel: 'deepseek-chat'
   }
