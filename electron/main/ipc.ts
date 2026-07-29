@@ -5,6 +5,7 @@ import { registerLibraryIpc } from './ipc/library'
 import { registerSettingsIpc } from './ipc/settings'
 import { registerAiIpc } from './ipc/ai'
 import { registerDialogIpc } from './ipc/dialog'
+import { registerStatsIpc } from './ipc/stats'
 
 export function registerIpcHandlers(): void {
   // initDb 是异步，立即启动但不阻塞 registerIpcHandlers
@@ -18,4 +19,5 @@ export function registerIpcHandlers(): void {
   registerSettingsIpc(ipcMain)
   registerAiIpc(ipcMain)
   registerDialogIpc(ipcMain)
+  registerStatsIpc(ipcMain)
 }

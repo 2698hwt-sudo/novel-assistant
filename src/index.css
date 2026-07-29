@@ -3,28 +3,34 @@
 @tailwind utilities;
 
 @layer base {
+  /* 浅色：暖棕米黄纸张感，借鉴作家助手 */
   :root {
-    --bg: 250 250 250;
-    --bg-soft: 244 244 245;
-    --bg-hover: 234 234 237;
-    --fg: 24 24 27;
-    --fg-soft: 63 63 70;
-    --fg-mute: 113 113 122;
-    --accent: 99 102 241;
-    --accent-soft: 224 231 255;
-    --border: 228 228 231;
+    --bg: 252 246 234;           /* 米黄底 */
+    --bg-soft: 246 237 220;      /* 更暖一点的卡其软底 */
+    --bg-hover: 236 224 202;     /* 悬停加深 */
+    --bg-paper: 253 249 240;     /* 纸质写作区（更白一点，像道林纸） */
+    --fg: 58 45 34;              /* 深棕墨色文字 */
+    --fg-soft: 99 78 55;         /* 次级文字 */
+    --fg-mute: 146 128 103;      /* 次级辅助文字 */
+    --accent: 176 107 49;        /* 琥珀强调色（作家助手那种暖橙棕） */
+    --accent-soft: 250 224 196;  /* 琥珀高亮软底 */
+    --border: 228 208 182;       /* 暖棕分隔线 */
+    --divider: 238 222 198;
   }
 
+  /* 深色：保留温暖，不是冰冷黑灰 */
   .dark {
-    --bg: 24 24 27;
-    --bg-soft: 30 30 34;
-    --bg-hover: 39 39 45;
-    --fg: 244 244 245;
-    --fg-soft: 212 212 216;
-    --fg-mute: 148 148 160;
-    --accent: 129 140 248;
-    --accent-soft: 49 46 129;
-    --border: 50 50 57;
+    --bg: 35 28 24;
+    --bg-soft: 47 38 32;
+    --bg-hover: 62 49 40;
+    --bg-paper: 42 34 29;
+    --fg: 236 225 209;
+    --fg-soft: 200 182 159;
+    --fg-mute: 150 132 109;
+    --accent: 217 155 95;
+    --accent-soft: 94 66 38;
+    --border: 72 58 45;
+    --divider: 62 49 40;
   }
 
   html, body, #root {
@@ -35,7 +41,7 @@
   body {
     background-color: rgb(var(--bg));
     color: rgb(var(--fg));
-    font-family: 'Noto Sans SC', system-ui, sans-serif;
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     user-select: none;
   }
@@ -49,37 +55,133 @@
     width: 8px;
     height: 8px;
   }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
   ::-webkit-scrollbar-thumb {
     background: rgb(var(--border));
-    border-radius: 4px;
+    border-radius: 8px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgb(var(--fg-mute));
+    background: rgb(var(--accent));
+    opacity: 0.7;
   }
 }
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all;
   }
   .btn-primary {
-    @apply btn bg-accent text-white hover:opacity-90;
+    @apply btn text-white shadow-sm hover:shadow;
+    background-color: rgb(var(--accent));
+  }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-secondary {
+    @apply btn border;
+    background-color: rgb(var(--bg-soft));
+    border-color: rgb(var(--border));
+    color: rgb(var(--fg-soft));
+  }
+  .btn-secondary:hover {
+    background-color: rgb(var(--bg-hover));
+    color: rgb(var(--fg));
   }
   .btn-ghost {
-    @apply btn hover:bg-bg-hover text-fg-soft;
+    @apply btn rounded-md;
+    color: rgb(var(--fg-soft));
+  }
+  .btn-ghost:hover {
+    background-color: rgb(var(--bg-hover));
+    color: rgb(var(--fg));
   }
   .input {
-    @apply w-full rounded-md border border-border bg-bg-soft px-3 py-2 text-sm outline-none focus:border-accent;
+    @apply w-full rounded-lg border px-3 py-2 text-sm outline-none transition-colors;
+    background-color: rgb(var(--bg-paper));
+    border-color: rgb(var(--border));
+    color: rgb(var(--fg));
+  }
+  .input:focus {
+    border-color: rgb(var(--accent));
+    box-shadow: 0 0 0 3px color-mix(in srgb, rgb(var(--accent)) 18%, transparent);
+  }
+  select.input {
+    @apply pr-7;
   }
   .card {
-    @apply rounded-lg border border-border bg-bg-soft;
+    @apply rounded-xl border;
+    background-color: rgb(var(--bg-soft));
+    border-color: rgb(var(--border));
+    box-shadow: 0 1px 2px color-mix(in srgb, rgb(var(--fg)) 4%, transparent);
+  }
+
+  /* 侧边栏分组标题 */
+  .sidebar-group {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: rgb(var(--fg-mute));
+    text-transform: none;
+    padding: 10px 8px 4px 12px;
+    font-weight: 600;
+  }
+
+  /* 纸张背景 */
+  .paper-bg {
+    background-color: rgb(var(--bg-paper));
+    position: relative;
+  }
+  /* 细微的纸张噪点 + 两侧淡淡阴影 */
+  .paper-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image:
+      radial-gradient(color-mix(in srgb, rgb(var(--fg)) 3%, transparent) 1px, transparent 1px);
+    background-size: 3px 3px;
+    mix-blend-mode: multiply;
+  }
+
+  /* 进度条 */
+  .progress-track {
+    height: 6px;
+    border-radius: 999px;
+    background: rgb(var(--border));
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgb(var(--accent)), color-mix(in srgb, rgb(var(--accent)) 60%, #fff));
+    transition: width .4s ease;
+  }
+
+  /* 章节/书卷目录感 */
+  .dir-item {
+    @apply flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm transition-colors cursor-pointer;
+    color: rgb(var(--fg-soft));
+  }
+  .dir-item:hover {
+    background-color: rgb(var(--bg-hover));
+    color: rgb(var(--fg));
+  }
+  .dir-item.active {
+    background-color: rgb(var(--accent-soft));
+    color: rgb(var(--accent));
+    font-weight: 600;
+  }
+  .dir-volume-title {
+    @apply px-3 py-2 text-xs font-semibold tracking-wide;
+    color: rgb(var(--accent));
   }
 }
 
-/* Tiptap 编辑器样式 */
+/* Tiptap 编辑器样式 —— 适配纸张风格 */
 .ProseMirror {
   outline: none;
   min-height: 100%;
+  padding: 48px 0 80px 0;
 }
 .ProseMirror p.is-editor-empty:first-child::before {
   content: attr(data-placeholder);
@@ -87,8 +189,32 @@
   color: rgb(var(--fg-mute));
   pointer-events: none;
   height: 0;
+  font-style: italic;
+  opacity: 0.8;
 }
 .ProseMirror p {
-  margin: 0 0 1em 0;
-  line-height: 1.9;
+  margin: 0 0 1.1em 0;
+  text-indent: 2em;   /* 小说首行缩进 2 字 */
+  letter-spacing: 0.02em;
+}
+.ProseMirror h1, .ProseMirror h2, .ProseMirror h3 {
+  text-indent: 0;
+  margin: 1.4em 0 0.8em;
+  font-weight: 600;
+  color: rgb(var(--fg));
+}
+.ProseMirror h1 { font-size: 1.6em; }
+.ProseMirror h2 { font-size: 1.3em; }
+.ProseMirror blockquote {
+  border-left: 3px solid rgb(var(--accent));
+  padding: 0.2em 1em;
+  margin: 1em 0;
+  color: rgb(var(--fg-soft));
+  background: color-mix(in srgb, rgb(var(--accent-soft)) 50%, transparent);
+  border-radius: 0 8px 8px 0;
+}
+.ProseMirror hr {
+  border: none;
+  border-top: 1px dashed rgb(var(--border));
+  margin: 2em 0;
 }

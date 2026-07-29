@@ -134,6 +134,12 @@ export const db = {
   listNotes: (bookId: string) => api.invoke<unknown[]>('library:note:list', bookId),
   deleteNote: (id: string) => api.invoke<boolean>('library:note:delete', id),
 
+  // 统计日志
+  getStatsLog: (projectId: string, dateFrom: string, dateTo: string) =>
+    api.invoke<{ date: string; words: number }[]>('stats:getLog', projectId, dateFrom, dateTo),
+  logStats: (projectId: string, delta: number) =>
+    api.invoke<void>('stats:log', projectId, delta),
+
   // 设置
   getSettings: () => api.invoke<AppSettings>('settings:get'),
   setSettings: (patch: Partial<AppSettings>) =>
