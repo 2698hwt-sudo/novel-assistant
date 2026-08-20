@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import Sidebar from './components/Sidebar'
+import Bookshelf from './pages/Bookshelf'
 import Workbench from './pages/Workbench'
 import Outline from './pages/Outline'
 import Characters from './pages/Characters'
@@ -25,6 +26,7 @@ export default function App() {
       <main className="flex-1 overflow-hidden">
         <Routes>
           <Route path="/" element={<Navigate to="/workbench" replace />} />
+          <Route path="/bookshelf" element={<Bookshelf />} />
           <Route path="/workbench" element={<Workbench />} />
           <Route path="/outline" element={<Outline />} />
           <Route path="/characters" element={<Characters />} />

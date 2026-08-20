@@ -3,6 +3,7 @@ import { useProjectStore } from '../stores/project'
 import { useSettingsStore } from '../stores/settings'
 import { db, type Chapter, type Volume } from '../lib/api'
 import Editor from '../components/Editor'
+import TypingTimer from '../components/TypingTimer'
 import { useNavigate } from 'react-router-dom'
 
 export default function Workbench() {
@@ -17,9 +18,15 @@ export default function Workbench() {
   const [aiLoading, setAiLoading] = useState(false)
   const [wordCount, setWordCount] = useState(0)
   const [todayWords, setTodayWords] = useState(0)
+  const [sessionStartWords, setSessionStartWords] = useState(0)
+  const [elapsedSec, setElapsedSec] = useState(0)
   const editorRef = useRef<{ focus: () => void } | null>(null)
 
   const targetWords = current?.target_words ?? 4000
+
+  // 本次会话新增字数 & 速度（字/分）
+  const sessionDelta = Math.max(0, wordCount - sessionStartWords)
+  const wpm = elapsedSec > 0 ? Math.round((sessionDelta / elapsedSec) * 60) : 0
 
   const reloadChapters = useCallback(async () => {
     if (!current) return
@@ -53,7 +60,9 @@ export default function Workbench() {
     }
     void db.getChapter(activeId).then((c) => {
       setActive(c ?? null)
-      setWordCount(c?.word_count ?? 0)
+      const wc = c?.word_count ?? 0
+      setWordCount(wc)
+      setSessionStartWords(wc) // 切换章节重置会话起点
     })
   }, [activeId])
 
@@ -234,6 +243,20 @@ export default function Workbench() {
             <p className="text-[11px]" style={{ color: 'rgb(var(--fg-mute))' }}>本章</p>
             <p className="text-sm font-semibold" style={{ color: 'rgb(var(--accent))' }}>{wordCount} 字</p>
           </div>
+
+          {/* 打字计时器 */}
+          <TypingTimer onTick={setElapsedSec} />
+
+          {/* 本次速度 */}
+          {elapsedSec > 0 && (
+            <div className="text-center leading-tight px-2" style={{ borderLeft: '1px dashed rgb(var(--border))' }}>
+              <p className="text-[11px]" style={{ color: 'rgb(var(--fg-mute))' }}>本次速度</p>
+              <p className="text-sm font-semibold" style={{ color: 'rgb(var(--fg-soft))' }}>
+                {wpm} <span className="text-[10px] font-normal opacity-70">字/分</span>
+              </p>
+              <p className="text-[10px]" style={{ color: 'rgb(var(--fg-mute))' }}>+{sessionDelta} 字</p>
+            </div>
+          )}
 
           <div className="flex items-center gap-1">
             <ActionButton onClick={() => runAi('continue')} loading={aiLoading} shortcut="Ctrl+J">

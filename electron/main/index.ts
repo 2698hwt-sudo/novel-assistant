@@ -37,6 +37,12 @@ function buildMenu(): Menu {
       label: '文件',
       submenu: [
         {
+          label: '新建作品…',
+          accelerator: 'Ctrl+Shift+N',
+          click: () => send('menu:navigate', '/bookshelf'),
+        },
+        { type: 'separator' },
+        {
           label: '新建章节',
           accelerator: 'Ctrl+N',
           click: () => send('menu:new-chapter'),
@@ -109,6 +115,11 @@ function buildMenu(): Menu {
     {
       label: '导航',
       submenu: [
+        {
+          label: '书架',
+          accelerator: 'Ctrl+0',
+          click: () => send('menu:navigate', '/bookshelf'),
+        },
         {
           label: '写作',
           accelerator: 'Ctrl+1',
@@ -199,6 +210,11 @@ function createWindow(): void {
 
   mainWindow.on('ready-to-show', () => {
     mainWindow?.show()
+  })
+
+  // 请求通知权限（用于番茄钟完成提醒）
+  mainWindow.webContents.session.setPermissionRequestHandler((_wc, permission, cb) => {
+    cb(permission === 'notifications')
   })
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
